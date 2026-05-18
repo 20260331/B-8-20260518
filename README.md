@@ -4,13 +4,13 @@
 
 ## 🛠 技术栈
 
-| 层级 | 技术 | 说明 |
-|------|------|------|
-| Frontend | React 18 + TypeScript + Vite | 现代化前端框架 |
-| Styling | CSS Variables + CSS Modules | 灵活的设计系统 |
-| Backend | Python FastAPI | 高性能异步 API |
-| Database | PostgreSQL 15 | 企业级数据库 |
-| Container | Docker + Docker Compose | 容器化部署 |
+| 层级        | 技术                           | 说明        |
+| --------- | ---------------------------- | --------- |
+| Frontend  | React 18 + TypeScript + Vite | 现代化前端框架   |
+| Styling   | CSS Variables + CSS Modules  | 灵活的设计系统   |
+| Backend   | Python FastAPI               | 高性能异步 API |
+| Database  | PostgreSQL 15                | 企业级数据库    |
+| Container | Docker + Docker Compose      | 容器化部署     |
 
 ## 🚀 快速启动 (Docker)
 
@@ -22,18 +22,15 @@
 ### 启动步骤
 
 1. **确保 Docker Desktop 已运行**
-
 2. **在项目根目录执行：**
    ```bash
    docker compose up --build
    ```
-
 3. **等待所有服务启动完成**（首次构建约需 2-5 分钟）
-
 4. **访问应用：**
-   - 🌐 前端页面：http://localhost:3000
-   - 📚 后端 API 文档：http://localhost:8000/docs
-   - 🔧 后端健康检查：http://localhost:8000/health
+   - 🌐 前端页面：<http://localhost:3000>
+   - 📚 后端 API 文档：<http://localhost:8000/docs>
+   - 🔧 后端健康检查：<http://localhost:8000/health>
 
 ### 停止服务
 
@@ -86,20 +83,22 @@ Antigravity/
 
 ## 📡 API 接口
 
-| 方法 | 端点 | 描述 |
-|------|------|------|
-| GET | `/work/organization/{id}` | 获取机构信息 |
-| POST | `/work/organization/add` | 新增机构 |
+| 方法   | 端点                        | 描述     |
+| ---- | ------------------------- | ------ |
+| GET  | `/work/organization/{id}` | 获取机构信息 |
+| POST | `/work/organization/add`  | 新增机构   |
 | POST | `/work/organization/edit` | 修改机构信息 |
 
 ### 请求示例
 
 **获取机构信息：**
+
 ```bash
 curl http://localhost:8000/work/organization/1
 ```
 
 **新增机构：**
+
 ```bash
 curl -X POST http://localhost:8000/work/organization/add \
   -H "Content-Type: application/json" \
@@ -107,6 +106,7 @@ curl -X POST http://localhost:8000/work/organization/add \
 ```
 
 **修改机构信息：**
+
 ```bash
 curl -X POST http://localhost:8000/work/organization/edit \
   -H "Content-Type: application/json" \
@@ -117,12 +117,12 @@ curl -X POST http://localhost:8000/work/organization/edit \
 
 系统启动后会自动创建一条测试数据（ID=1）：
 
-| 字段 | 值 |
-|------|------|
-| 机构名称 | 示例互联网医院 |
-| 机构代码 | DEMO-2024-001 |
-| 医院等次 | 三级甲等 |
-| 互联网医院 | 是 |
+| 字段    | 值             |
+| ----- | ------------- |
+| 机构名称  | 示例互联网医院       |
+| 机构代码  | DEMO-2024-001 |
+| 医院等次  | 三级甲等          |
+| 互联网医院 | 是             |
 
 ## ✨ 功能特性
 
@@ -133,7 +133,7 @@ curl -X POST http://localhost:8000/work/organization/edit \
 - ✅ **响应式设计**：适配 PC 和移动端
 - ✅ **现代 UI**：毛玻璃效果、渐变背景、流畅动画
 
----
+***
 
 ## 🏗 工程实践
 
@@ -141,46 +141,46 @@ curl -X POST http://localhost:8000/work/organization/edit \
 
 ### 错误处理
 
-| 位置 | 文件路径 | 说明 |
-|------|----------|------|
-| 后端全局异常处理 | `backend/app/utils/exceptions.py` | 自定义异常类 + 全局异常处理器 |
-| 后端异常注册 | `backend/app/main.py` (第61-64行) | 注册各类异常处理器 |
-| 前端API错误处理 | `frontend/src/services/api.ts` (第25-35行) | axios响应拦截器统一处理 |
-| 前端Toast提示 | `frontend/src/App.tsx` | 用户友好的错误提示系统 |
+| 位置        | 文件路径                                     | 说明               |
+| --------- | ---------------------------------------- | ---------------- |
+| 后端全局异常处理  | `backend/app/utils/exceptions.py`        | 自定义异常类 + 全局异常处理器 |
+| 后端异常注册    | `backend/app/main.py` (第61-64行)          | 注册各类异常处理器        |
+| 前端API错误处理 | `frontend/src/services/api.ts` (第25-35行) | axios响应拦截器统一处理   |
+| 前端Toast提示 | `frontend/src/App.tsx`                   | 用户友好的错误提示系统      |
 
 ### 日志系统
 
-| 位置 | 文件路径 | 说明 |
-|------|----------|------|
-| 后端日志配置 | `backend/app/utils/logger.py` | 结构化日志、颜色输出、多级别 |
-| 后端日志使用 | `backend/app/services/organization.py` | 业务操作日志记录 |
-| 前端日志工具 | `frontend/src/utils/logger.ts` | 开发环境调试日志 |
+| 位置     | 文件路径                                   | 说明             |
+| ------ | -------------------------------------- | -------------- |
+| 后端日志配置 | `backend/app/utils/logger.py`          | 结构化日志、颜色输出、多级别 |
+| 后端日志使用 | `backend/app/services/organization.py` | 业务操作日志记录       |
+| 前端日志工具 | `frontend/src/utils/logger.ts`         | 开发环境调试日志       |
 
 ### 数据验证
 
-| 位置 | 文件路径 | 说明 |
-|------|----------|------|
-| 后端Pydantic验证 | `backend/app/schemas/organization.py` | 请求参数验证、字段约束 |
-| 前端表单验证 | `frontend/src/utils/validators.ts` | 必填、格式、长度验证规则 |
-| 前端验证调用 | `frontend/src/pages/OrganizationSettings/index.tsx` (validateForm函数) | 表单提交前验证 |
+| 位置           | 文件路径                                                                 | 说明           |
+| ------------ | -------------------------------------------------------------------- | ------------ |
+| 后端Pydantic验证 | `backend/app/schemas/organization.py`                                | 请求参数验证、字段约束  |
+| 前端表单验证       | `frontend/src/utils/validators.ts`                                   | 必填、格式、长度验证规则 |
+| 前端验证调用       | `frontend/src/pages/OrganizationSettings/index.tsx` (validateForm函数) | 表单提交前验证      |
 
 ### 接口设计
 
-| 位置 | 文件路径 | 说明 |
-|------|----------|------|
-| API路由定义 | `backend/app/routers/organization.py` | RESTful风格、Swagger文档 |
-| 响应模型 | `backend/app/schemas/organization.py` (ApiResponse类) | 统一响应格式 |
-| Swagger文档 | http://localhost:8000/docs | 自动生成的交互式API文档 |
+| 位置        | 文件路径                                                 | 说明                  |
+| --------- | ---------------------------------------------------- | ------------------- |
+| API路由定义   | `backend/app/routers/organization.py`                | RESTful风格、Swagger文档 |
+| 响应模型      | `backend/app/schemas/organization.py` (ApiResponse类) | 统一响应格式              |
+| Swagger文档 | <http://localhost:8000/docs>                         | 自动生成的交互式API文档       |
 
 ### 数据库设计
 
-| 位置 | 文件路径 | 说明 |
-|------|----------|------|
-| 数据库连接 | `backend/app/database.py` | 连接池、会话管理、健康检查 |
+| 位置    | 文件路径                                 | 说明              |
+| ----- | ------------------------------------ | --------------- |
+| 数据库连接 | `backend/app/database.py`            | 连接池、会话管理、健康检查   |
 | ORM模型 | `backend/app/models/organization.py` | SQLAlchemy声明式模型 |
-| 初始化脚本 | `database/init.sql` | 表结构、索引、测试数据 |
+| 初始化脚本 | `database/init.sql`                  | 表结构、索引、测试数据     |
 
----
+***
 
 ## 📋 注意事项
 
@@ -194,6 +194,7 @@ curl -X POST http://localhost:8000/work/organization/edit \
 如需本地开发调试：
 
 **后端：**
+
 ```bash
 cd backend
 pip install -r requirements.txt
@@ -201,6 +202,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 **前端：**
+
 ```bash
 cd frontend
 npm install
